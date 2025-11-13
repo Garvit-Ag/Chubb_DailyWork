@@ -1,0 +1,26 @@
+
+class Books{
+	final int id;
+	String name;
+	String author;
+	int pages;
+	Books(int id, String name, String author, int pages){
+		this.id = id;
+		this.name = name;
+		this.author = author;
+		this.pages = pages;
+	}
+	
+	@Override
+	public String toString() {
+		return  ("Name:" +name + " \nWritten By: "+ author+" \nSize: "+pages);
+	}
+}
+
+public class MyBook {
+	public static void main(String[] args) {
+		Books obj = new Books(101,"Story of My Life","Garvit",200);
+		System.out.print(obj);
+	}
+
+}

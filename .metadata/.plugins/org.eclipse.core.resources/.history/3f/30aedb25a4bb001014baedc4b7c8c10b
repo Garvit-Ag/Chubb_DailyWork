@@ -1,0 +1,57 @@
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+
+public class OperationOnDateTime {
+    public static void main(String[] args) {
+        // 1. Current date and time
+        LocalDate currentDate = LocalDate.now();
+        LocalTime currentTime = LocalTime.now();
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        System.out.println("Current Date: " + currentDate);
+        System.out.println("Current Time: " + currentTime);
+        System.out.println("Current DateTime: " + currentDateTime);
+
+        // 2. Creating a specific date and time
+        LocalDate birthday = LocalDate.of(1998, Month.AUGUST, 15);
+        LocalTime meetingTime = LocalTime.of(14, 30);
+        LocalDateTime meetingDateTime = LocalDateTime.of(birthday, meetingTime);
+        System.out.println("\nSpecific DateTime: " + meetingDateTime);
+
+        // 3. Adding and subtracting time
+        LocalDate nextWeek = currentDate.plusWeeks(1);
+        LocalDate lastMonth = currentDate.minusMonths(1);
+        System.out.println("\nNext Week: " + nextWeek);
+        System.out.println("Last Month: " + lastMonth);
+
+        // 4. Difference between two dates
+        LocalDate startDate = LocalDate.of(2025, 1, 1);
+        LocalDate endDate = LocalDate.of(2025, 11, 7);
+        long daysBetween = ChronoUnit.DAYS.between(startDate, endDate);
+        Period periodBetween = Period.between(startDate, endDate);
+        System.out.println("\nDays Between: " + daysBetween);
+        System.out.println("Period Between: " + periodBetween.getMonths() + " months and " + periodBetween.getDays() + " days");
+
+        // 5. Formatting and parsing dates
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        String formattedDateTime = currentDateTime.format(formatter);
+        System.out.println("\nFormatted Current DateTime: " + formattedDateTime);
+
+        String dateString = "25-12-2025 18:30";
+        LocalDateTime parsedDate = LocalDateTime.parse(dateString, formatter);
+        System.out.println("Parsed DateTime: " + parsedDate);
+
+        // 6. Working with time zones
+        ZonedDateTime utcTime = ZonedDateTime.now(ZoneId.of("UTC"));
+        ZonedDateTime localTime = ZonedDateTime.now(ZoneId.systemDefault());
+        System.out.println("\nUTC Time: " + utcTime);
+        System.out.println("Local Time: " + localTime);
+        System.out.println("Time Zone: " + localTime.getZone());
+
+        // 7. Duration example (time difference)
+        LocalTime start = LocalTime.of(9, 0);
+        LocalTime end = LocalTime.of(17, 30);
+        Duration workHours = Duration.between(start, end);
+        System.out.println("\nWork Duration: " + workHours.toHours() + " hours " + (workHours.toMinutesPart()) + " minutes");
+    }
+}
