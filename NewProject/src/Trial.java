@@ -1,29 +1,44 @@
-
 public class Trial {
+    public static void main(String[] args) {
+        // Number of threads to create
+        int threadCount = 5;
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		
-		int arr[] = {1002,110,23445,6789,9807,6455,75432};
-		for(int i=1; i<arr.length; i++) {
-			int temp = arr[i];
-			int j;
-			for(j=i-1; j>=0; j--) {
-				if(arr[j]>arr[j+1]) {
-					//shift
-					arr[j+1]=arr[j];
-				}
-				else {
-					break;
-				}
-			}
-			arr[j+1]=temp;
-		}
-		for(int i=0; i<arr.length; i++) {
-			System.out.println(arr[i]);
-		}
-		// best case O(n)
-		//worst case O(n^2)
-	}
+        // Create and start threads
+        for (int i = 0; i < threadCount; i++) {
+            Thread thread = new Thread(new Task(i));
+            try {
+            	thread.start();
+            	thread.sleep(10);
+            }
+            catch(Exception e) {
+            	
+            }
+            
+        }
 
+        System.out.println("All threads have been started.");
+    }
+}
+
+// Task class implementing Runnable
+class Task implements Runnable {
+    private int threadId;
+
+    public Task(int threadId) {
+        this.threadId = threadId;
+    }
+
+    @Override
+    public void run() {
+        System.out.println("Thread " + threadId + " is running.");
+
+        // Simulate some work
+        try {
+            Thread.sleep(2000); // Sleep for 2 seconds
+        } catch (InterruptedException e) {
+            System.out.println("Thread " + threadId + " was interrupted.");
+        }
+
+        System.out.println("Thread " + threadId + " has finished.");
+    }
 }
