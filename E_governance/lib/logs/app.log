@@ -1,0 +1,14 @@
+2025-12-03 13:01:09 DEBUG _E_governance.LoggingTest - Entering main
+2025-12-03 13:01:09 TRACE _E_governance.LoggingTest - Trace Message: Verbose details for debugging
+2025-12-03 13:01:09 DEBUG _E_governance.LoggingTest - Debug Message: For developer analysis
+2025-12-03 13:01:09 INFO  _E_governance.LoggingTest - Info Message: Normal flow information
+2025-12-03 13:01:09 WARN  _E_governance.LoggingTest - Warning Message: Something might be off
+2025-12-03 13:01:09 ERROR _E_governance.LoggingTest - Error Message: Something failed
+2025-12-03 13:01:09 FATAL _E_governance.LoggingTest - Fatal Message: Critical system failure
+2025-12-03 13:01:09 ERROR _E_governance.LoggingTest - Arithmetic exception occurred
+java.lang.ArithmeticException: / by zero
+	at _E_governance.LoggingTest.main(LoggingTest.java:20) [main/:?]
+2025-12-03 13:01:09 ERROR _E_governance.LoggingTest - Null pointer exception occurred
+java.lang.NullPointerException: Cannot invoke "String.toLowerCase()" because "name" is null
+	at _E_governance.LoggingTest.main(LoggingTest.java:27) [main/:?]
+2025-12-03 13:01:09 DEBUG _E_governance.LoggingTest - Exiting main

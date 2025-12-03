@@ -2,6 +2,7 @@
 <section name="Workbench">
 	<section name="MavenProjectWizardLocationPage">
 		<list key="location">
+			<item value="D:\Eclipse\NewProject\src\Trial.java"/>
 			<item value="D:\Eclipse\HelloWorld\src\OperationOnDateTime.java"/>
 			<item value="D:\Eclipse\HelloWorld\src\DayFinder.java"/>
 		</list>
@@ -45,15 +46,10 @@
 	</section>
 	<section name="MavenProjectWizardArtifactPage">
 		<list key="groupId">
-			<item value="com.app"/>
-			<item value="DemoProject"/>
 		</list>
 		<list key="name">
-			<item value="MavenProject"/>
 		</list>
 		<list key="artifactId">
-			<item value="DateTimeAPI"/>
-			<item value="Bank"/>
 		</list>
 		<list key="projectNameTemplate">
 			<item value="[artifactId]"/>
